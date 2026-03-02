@@ -158,6 +158,17 @@ class DebuggerPage extends ConsumerWidget {
       );
     }
 
+    String displayUrl = portalUrl;
+    try {
+      final uri = Uri.parse(portalUrl);
+      displayUrl = uri.host;
+      if (uri.port != -1) {
+        displayUrl = '$displayUrl:${uri.port}';
+      }
+    } catch (e) {
+      displayUrl = portalUrl;
+    }
+
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
@@ -188,7 +199,7 @@ class DebuggerPage extends ConsumerWidget {
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               Text(
-                'URL:',
+                'Con puerto:',
                 style: TextStyle(
                   fontSize: 11,
                   color: Colors.grey.shade600,
@@ -197,7 +208,7 @@ class DebuggerPage extends ConsumerWidget {
               ),
               const SizedBox(height: 6),
               Text(
-                portalUrl,
+                displayUrl,
                 style: const TextStyle(
                   fontSize: 13,
                   fontWeight: FontWeight.w600,

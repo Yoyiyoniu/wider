@@ -1,4 +1,5 @@
 import 'package:connectivity_plus/connectivity_plus.dart';
+import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:network_info_plus/network_info_plus.dart';
 import 'package:wider/debugger/controllers/captive_handler.dart';
@@ -22,10 +23,18 @@ final captiveHandlerProvider = Provider<CaptiveHandler>((ref) {
 });
 
 final captivePortalCheckProvider = FutureProvider<String?>((ref) async {
+  debugPrint('📡 [captivePortalCheckProvider] Iniciando provider');
   final handler = ref.watch(captiveHandlerProvider);
   // Watch for network changes
   ref.watch(connectivityProvider);
+  debugPrint(
+    '📡 [captivePortalCheckProvider] Llamando getCaptivePortalPresent()',
+  );
   final result = await handler.getCaptivePortalPresent();
+  debugPrint('📡 [captivePortalCheckProvider] Resultado del handler: $result');
+  debugPrint('📡 [captivePortalCheckProvider] Tipo: ${result.runtimeType}');
+  debugPrint('📡 [captivePortalCheckProvider] Es null: ${result == null}');
+  debugPrint('📡 [captivePortalCheckProvider] Es vacío: ${result?.isEmpty}');
   return result;
 });
 
